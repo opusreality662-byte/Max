@@ -1,0 +1,1004 @@
+﻿import React from 'react';
+import {
+Clock, DollarSign, Wrench, Tag, Quote, Check, AlertTriangle,
+Layout, PenTool, MonitorSmartphone, Square, BookOpen, AlertCircle
+} from 'lucide-react';
+// --- Reusable E-Book Page Wrapper ---
+const Page = ({ children, pageNum, title }) => (
+{/* Header (Folio) - Hidden on Cover */}
+{pageNum > 1 && (
+ <div className="pt-10 px-12 md:px-20 pb-4 flex justify-between items-center text-xs font-sans tracking-widest text-stone-400 uppercase relative z-10 border-b border-stone-200/50 mb-6">
+   <span>The AI Product Machine</span>
+   <span>{title}</span>
+   <span>Page {pageNum}</span>
+ </div>
+)}
+
+{/* Content Area */}
+<div className={`${pageNum === 1 ? 'pt-16 pb-16' : 'pt-2 pb-20'} px-8 sm:px-12 md:px-20 relative z-10 h-full flex flex-col`}>
+ {children}
+</div>
+
+export default function App() {
+return (
+
+
+  {/* PAGE 1: COVER */}
+ <Page pageNum={1} title="Cover">
+   <div className="flex justify-between items-center text-stone-500 font-sans tracking-widest text-xs uppercase mb-24">
+     <span className="border border-stone-300 px-3 py-1 rounded-sm text-stone-700 font-bold">nextzeny.studio</span>
+     <span>Author: Max</span>
+   </div>
+
+   <div className="flex flex-col items-center text-center flex-grow justify-center mt-12 mb-32">
+     <div className="w-16 h-1 bg-rose-600 mb-12"></div>
+     
+     <h1 className="text-6xl md:text-8xl font-serif font-black text-stone-900 leading-[1.1] mb-10 tracking-tight">
+       The AI<br />Product<br />Machine
+     </h1>
+     
+     <p className="text-xl md:text-2xl text-stone-700 font-serif max-w-lg leading-snug mb-8">
+       Build and Launch a Digital Product in <strong className="text-rose-600 font-bold">2 Hours</strong>.
+     </p>
+     <p className="text-lg text-stone-500 font-sans tracking-wide">
+       Free tools. Zero design skills. Zero investment.
+     </p>
+   </div>
+
+   <div className="mt-auto border-t border-stone-300 pt-8">
+     <p className="text-center text-stone-600 mb-12 max-w-md mx-auto text-sm leading-relaxed font-serif italic">
+       The exact workflow I used to build real digital products using Claude, Gemini and Gamma, entirely from my phone.
+     </p>
+     
+     <div className="grid grid-cols-2 md:grid-cols-4 gap-6 font-sans">
+       <div className="flex flex-col items-center">
+         <span className="text-3xl font-light text-stone-900 mb-1">2 HRS</span>
+         <span className="text-[10px] text-stone-400 uppercase tracking-widest font-bold">Build Time</span>
+       </div>
+       <div className="flex flex-col items-center md:border-l border-stone-300">
+         <span className="text-3xl font-light text-stone-900 mb-1">$0</span>
+         <span className="text-[10px] text-stone-400 uppercase tracking-widest font-bold">Investment</span>
+       </div>
+       <div className="flex flex-col items-center md:border-l border-stone-300">
+         <span className="text-3xl font-light text-stone-900 mb-1">100%</span>
+         <span className="text-[10px] text-stone-400 uppercase tracking-widest font-bold">Free Tools</span>
+       </div>
+       <div className="flex flex-col items-center md:border-l border-stone-300">
+         <span className="text-3xl font-light text-stone-900 mb-1">$17+</span>
+         <span className="text-[10px] text-stone-400 uppercase tracking-widest font-bold">Selling Price</span>
+       </div>
+     </div>
+   </div>
+ </Page>
+
+ {/* PAGE 2: MY STORY */}
+ <Page pageNum={2} title="My Story">
+   <h2 className="text-4xl md:text-5xl font-serif font-black text-stone-900 mb-12 leading-tight">
+     I Spent 2 Months Figuring This Out So You Don't Have To.
+   </h2>
+
+   <div className="font-serif text-lg md:text-xl text-stone-700 leading-relaxed space-y-6">
+     <p>
+       <span className="float-left text-7xl leading-[0.8] pr-2 font-black text-stone-900 mt-2">T</span>
+       wo months ago I started from zero. No audience, no product, no idea where to start. I had the motivation but none of the tools, skills, or money that every tutorial seemed to assume you already had.
+     </p>
+     <p>
+       I tried Canva. Too slow, too many decisions, too much time wasted on things that didn't matter. I tried hiring a designer on Fiverr. One project ate up more money than I made back. I tried building everything alone from scratch. Too overwhelming, too slow, too easy to quit.
+     </p>
+     <p>
+       For two months I kept starting and stopping. Saving tutorials I never finished. Bookmarking tools I never used. Writing product ideas in notes apps and never opening them again.
+     </p>
+     <div className="my-10 py-6 border-y border-stone-300">
+       <p className="text-2xl font-bold text-stone-900 italic text-center">
+         Then I stopped trying to find the perfect workflow and started actually shipping.
+       </p>
+     </div>
+     <p>
+       I figured out that three free tools, used in the right order, could take me from a rough idea to a finished product in under two hours. No design degree. No developer. No budget. Just me and my phone.
+     </p>
+     <p>
+       That workflow is this guide.
+     </p>
+   </div>
+
+   <div className="mt-16 space-y-6">
+     <div className="bg-stone-100 p-8 border-l-4 border-rose-600 relative">
+       <Quote className="absolute top-4 left-4 text-stone-200 w-16 h-16 pointer-events-none" />
+       <p className="text-xl font-serif font-bold text-stone-800 relative z-10 leading-snug">
+         "I didn't wait to be ready. I shipped, learned, and improved."
+       </p>
+     </div>
+     <div className="bg-stone-100 p-8 border-l-4 border-stone-800 relative">
+       <Quote className="absolute top-4 left-4 text-stone-200 w-16 h-16 pointer-events-none" />
+       <p className="text-xl font-serif font-bold text-stone-800 relative z-10 leading-snug">
+         "Your first product won't be perfect. Ship it anyway."
+       </p>
+     </div>
+   </div>
+ </Page>
+
+ {/* PAGE 3: WHY MOST CREATORS FAIL */}
+ <Page pageNum={3} title="Why Creators Fail">
+   <h2 className="text-4xl md:text-5xl font-serif font-black text-stone-900 mb-6 leading-tight">
+     Why 90% of Creators Never Ship a Single Product.
+   </h2>
+   <p className="text-xl font-serif text-stone-500 mb-12 italic">
+     It is not lack of ideas. It is not lack of talent. Here is what is actually happening.
+   </p>
+
+   <div className="grid grid-cols-1 md:grid-cols-2 gap-12 font-sans">
+     
+     <div>
+       <h3 className="text-lg font-bold text-stone-900 uppercase tracking-widest mb-6 border-b border-stone-300 pb-2">The three traps</h3>
+       
+       <div className="space-y-8 font-serif">
+         <div>
+           <h4 className="font-bold text-stone-900 text-xl mb-2 font-sans">Trap 1: The perfection loop</h4>
+           <p className="text-stone-700 leading-relaxed text-lg">They spend weeks designing before writing a single word of content. The design gets polished. The content never gets written. The product never ships.</p>
+         </div>
+         <div>
+           <h4 className="font-bold text-stone-900 text-xl mb-2 font-sans">Trap 2: The tool paralysis</h4>
+           <p className="text-stone-700 leading-relaxed text-lg">They spend more time researching tools than using them. Canva vs Figma vs Adobe. Gumroad vs Payhip vs Shopify. Every decision feels permanent. Nothing gets decided.</p>
+         </div>
+         <div>
+           <h4 className="font-bold text-stone-900 text-xl mb-2 font-sans">Trap 3: The confidence gap</h4>
+           <p className="text-stone-700 leading-relaxed text-lg">They think they need to be an expert before they can sell. They don't. You don't need to know everything about a topic. You need to know more than your buyer and be willing to share it clearly.</p>
+         </div>
+       </div>
+     </div>
+
+     <div>
+       <h3 className="text-lg font-bold text-stone-900 uppercase tracking-widest mb-6 border-b border-stone-300 pb-2">What actually works</h3>
+       
+       <div className="space-y-8 font-serif">
+         <div className="bg-white border border-stone-200 p-6 shadow-sm">
+           <p className="text-stone-700 leading-relaxed text-lg"><strong className="text-stone-900">Content before design. Always.</strong> Write the whole thing in plain text first. Design is just packaging. The product is the words.</p>
+         </div>
+         <div className="bg-white border border-stone-200 p-6 shadow-sm">
+           <p className="text-stone-700 leading-relaxed text-lg"><strong className="text-stone-900">One tool at a time.</strong> Pick one writing tool. Pick one design tool. Pick one platform. Master the combo. Ignore everything else.</p>
+         </div>
+         <div className="bg-white border border-stone-200 p-6 shadow-sm">
+           <p className="text-stone-700 leading-relaxed text-lg"><strong className="text-stone-900">Ship imperfect.</strong> Your first product will not be perfect. That is not a problem. It is proof you shipped. Feedback from real buyers is worth more than another week of polishing.</p>
+         </div>
+       </div>
+     </div>
+
+   </div>
+
+   <div className="mt-16 bg-stone-900 text-stone-100 p-8 text-center font-serif text-xl shadow-lg leading-relaxed">
+     The creators making money aren't smarter or more talented. They just stopped waiting for permission to start.
+   </div>
+ </Page>
+
+ {/* PAGE 4: THE FULL WORKFLOW MAP */}
+ <Page pageNum={4} title="The Workflow Map">
+   <h2 className="text-4xl md:text-5xl font-serif font-black text-stone-900 mb-6 leading-tight">
+     The Full System: From Idea to Listed in 2 Hours.
+   </h2>
+   <p className="text-xl font-serif text-stone-500 mb-16 italic">
+     Here is the exact pipeline. Simple. Repeatable. Free. This is the whole game.
+   </p>
+
+   <div className="relative font-sans space-y-10 pl-4 md:pl-0">
+     <div className="hidden md:block absolute left-[2.25rem] top-2 bottom-2 w-px bg-stone-300"></div>
+
+     {[
+       { step: "1", title: "IDEA", time: "10 minutes", desc: "Validate your product idea before building anything. Ask three questions: Is there a specific painful problem this solves? Would someone pay $9 to $27 to solve it faster? Are people already asking about this in comments or DMs? If yes to all three, build it. If not, change the angle." },
+       { step: "2", title: "CONTENT", time: "30 minutes", desc: "Use Claude to write every word including structure, prompts, and descriptions. Give it a detailed brief. Push back on anything generic. Say \"make this more specific, add a real example.\" Claude writes everything. You direct it." },
+       { step: "3", title: "DESIGN", time: "30 minutes", desc: "Paste your Claude content into Gemini Canvas. Ask Gemini to format it as a professional multi-page document. Enhance it visually in the Canvas interface. For faster output use Gamma: paste text, let it auto-generate, adjust design, export PDF." },
+       { step: "4", title: "ENHANCE", time: "20 minutes", desc: "Final polish pass. Tighten the design. Fix the layout. Export PDF. Read through once as a buyer, not the creator. Check for clarity, flow, and outcome focus. Make sure every page earns its place." },
+       { step: "5", title: "LIST", time: "30 minutes", desc: "Upload to Gumroad or Beacons. Write your description using the Claude prompt from page 10. Make a cover image with your face and the title. Set your price. Publish. Not draft. Published." }
+     ].map((item, i) => (
+       <div key={i} className="relative flex items-start md:items-center">
+         <div className="hidden md:flex absolute left-4 w-10 h-10 rounded-full border-2 border-stone-800 bg-[#FDFBF7] items-center justify-center font-bold text-stone-800 z-10">
+           {item.step}
+         </div>
+         <div className="w-full md:ml-20 flex flex-col bg-white p-6 border border-stone-200 shadow-sm">
+           <div className="flex justify-between items-start mb-3 border-b border-stone-100 pb-3">
+             <h3 className="text-lg font-bold text-stone-900 tracking-wider">STEP {item.step}: {item.title}</h3>
+             <div className="font-bold text-xs tracking-widest text-rose-600 bg-rose-50 px-3 py-1 ml-4 shrink-0">
+               {item.time}
+             </div>
+           </div>
+           <p className="text-stone-700 font-serif text-lg leading-relaxed">{item.desc}</p>
+         </div>
+       </div>
+     ))}
+   </div>
+
+   <div className="mt-16 bg-stone-100 border border-stone-300 p-6 text-center font-serif text-xl italic text-stone-800">
+     Total time: Under 2 hours. Total cost: $0. This is the whole game.
+   </div>
+ </Page>
+
+ {/* PAGE 5: TOOLS BREAKDOWN */}
+ <Page pageNum={5} title="Tools Breakdown">
+   <h2 className="text-4xl md:text-5xl font-serif font-black text-stone-900 mb-6 leading-tight">
+     Which Tool Does What. And When to Use Each.
+   </h2>
+   <p className="text-xl font-serif text-stone-500 mb-12 italic">
+     You don't need all three every time. Here is exactly when to use which.
+   </p>
+
+   <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-sans">
+     
+     <div className="bg-white p-8 border border-stone-200 shadow-sm flex flex-col h-full">
+       <h3 className="text-2xl font-black text-stone-900 mb-2 uppercase tracking-wide">Claude</h3>
+       <p className="text-rose-600 text-xs font-bold uppercase tracking-widest mb-6 border-b border-stone-100 pb-2">Best for: Writing</p>
+       <ul className="space-y-3 text-stone-600 font-serif list-disc pl-4 marker:text-stone-300 mb-6 text-lg">
+         <li>Product content and structure</li>
+         <li>Prompt engineering</li>
+         <li>Descriptions and sales copy</li>
+         <li>Editing and refinement</li>
+         <li>Validation prompts</li>
+       </ul>
+       <p className="text-stone-700 font-serif leading-relaxed mt-auto text-[15px]">
+         Use Claude first. Always. Every product starts here. Claude writes the bones. Everything else is dressing. The key is how you prompt it. Vague input gets vague output. Specific input with real context gets output that sounds like you wrote it on a good day. See page 6 for the exact prompts.
+       </p>
+     </div>
+
+     <div className="bg-white p-8 border border-stone-200 shadow-sm flex flex-col h-full">
+       <h3 className="text-2xl font-black text-stone-900 mb-2 uppercase tracking-wide">Gemini Canvas</h3>
+       <p className="text-rose-600 text-xs font-bold uppercase tracking-widest mb-6 border-b border-stone-100 pb-2">Best for: Layout</p>
+       <ul className="space-y-3 text-stone-600 font-serif list-disc pl-4 marker:text-stone-300 mb-6 text-lg">
+         <li>Visual multi-page documents</li>
+         <li>Complex formatting and structure</li>
+         <li>When you need more than 10 pages</li>
+         <li>When Claude's output needs a visual upgrade</li>
+       </ul>
+       <p className="text-stone-700 font-serif leading-relaxed mt-auto text-[15px]">
+         Paste your Claude content into Gemini. Tell it exactly what kind of document you want. Gemini Canvas handles the heavy visual lifting that would take hours in Canva. No design skills needed. Just clear instructions.
+       </p>
+     </div>
+
+     <div className="bg-white p-8 border border-stone-200 shadow-sm flex flex-col h-full">
+       <h3 className="text-2xl font-black text-stone-900 mb-2 uppercase tracking-wide">Gamma</h3>
+       <p className="text-rose-600 text-xs font-bold uppercase tracking-widest mb-6 border-b border-stone-100 pb-2">Best for: Fast Output</p>
+       <ul className="space-y-3 text-stone-600 font-serif list-disc pl-4 marker:text-stone-300 mb-6 text-lg">
+         <li>Professional PDF export in 15 minutes</li>
+         <li>Clean premium look from plain text</li>
+         <li>Quick 10-page products</li>
+         <li>Fastest workflow when time is tight</li>
+       </ul>
+       <p className="text-stone-700 font-serif leading-relaxed mt-auto text-[15px]">
+         Go to gamma.app, create new, paste in your text, let Gamma auto-generate, adjust the design, export PDF. The free plan gives you 10 pages which is enough for a sellable product.
+       </p>
+     </div>
+   </div>
+
+   <div className="mt-12 bg-stone-100 border border-stone-200 p-6 flex items-start gap-4 font-serif">
+     <BookOpen className="text-stone-400 shrink-0 mt-1" size={24} />
+     <p className="text-stone-700 text-lg leading-relaxed">
+       <strong className="font-sans uppercase tracking-widest text-xs block mb-1 text-stone-900">Pro Tip</strong>
+       Small products: Claude and Gamma. Complex multi-page guides: Claude and Gemini Canvas. When you need your face in the design or custom code: Claude generates the HTML directly. Master the combo that fits your product.
+     </p>
+   </div>
+ </Page>
+
+ {/* PAGE 6: STEP 1 - VALIDATE */}
+ <Page pageNum={6} title="Step 1: Validate">
+   <h2 className="text-4xl md:text-5xl font-serif font-black text-stone-900 mb-6 leading-tight">
+     Step 1: Validate Before You Build.
+   </h2>
+   <p className="text-xl font-serif text-stone-500 mb-12 italic">
+     Most people build first and validate later. That's why they get zero sales.
+   </p>
+
+   <div className="grid grid-cols-1 md:grid-cols-2 gap-12 font-sans mb-12">
+     
+     <div>
+       <h3 className="text-lg font-bold text-stone-900 uppercase tracking-widest mb-6 border-b border-stone-300 pb-2">How to validate in 10 minutes</h3>
+       <p className="text-stone-700 font-serif mb-6 text-lg">Before writing a single word, ask yourself three questions:</p>
+       
+       <ol className="space-y-4 font-serif text-lg text-stone-800 list-decimal pl-5 marker:font-bold marker:text-stone-400 mb-8">
+         <li className="pl-2">Is there a specific, painful problem this solves?</li>
+         <li className="pl-2">Would someone pay $9 to $27 to solve it faster?</li>
+         <li className="pl-2">Are people already asking about this in comments or DMs?</li>
+       </ol>
+       
+       <div className="bg-stone-100 p-4 font-serif italic text-center text-lg border border-stone-200 mb-8">
+         If yes to all three: build it. If not: change the angle or scrap it entirely.
+       </div>
+
+       <div className="space-y-6">
+         <div>
+           <h4 className="font-bold text-stone-900 mb-2">Signs your idea will sell:</h4>
+           <ul className="font-serif text-stone-700 list-disc pl-5 space-y-2 marker:text-emerald-500">
+             <li>People are already DMing you questions about this topic.</li>
+             <li>You've seen similar products selling on Gumroad in your niche.</li>
+             <li>The outcome is specific and measurable, not vague and inspirational.</li>
+             <li>You've personally experienced the problem and solved it.</li>
+           </ul>
+         </div>
+         <div>
+           <h4 className="font-bold text-stone-900 mb-2">Signs your idea won't sell:</h4>
+           <ul className="font-serif text-stone-700 list-disc pl-5 space-y-2 marker:text-rose-500">
+             <li>The topic is broad with no clear outcome.</li>
+             <li>Nobody is asking about it but you think they should be.</li>
+             <li>Similar free content already exists everywhere.</li>
+             <li>The buyer has no urgency to solve it right now.</li>
+           </ul>
+         </div>
+       </div>
+     </div>
+
+     <div>
+       <h3 className="text-lg font-bold text-stone-900 uppercase tracking-widest mb-6 border-b border-stone-300 pb-2">The Claude validation prompt</h3>
+       <p className="text-stone-700 font-serif mb-4 text-lg">Paste this into Claude before you build anything:</p>
+       
+       <div className="bg-white p-6 border border-stone-200 shadow-sm relative mb-8">
+         <div className="absolute top-0 left-0 w-1 h-full bg-stone-900"></div>
+         <p className="font-serif text-stone-800 italic text-[17px] leading-relaxed">
+           "I'm thinking about creating [PRODUCT TITLE] for [AUDIENCE]. It would help them [CORE OUTCOME]. Play devil's advocate: give me 5 reasons this might not sell, 3 signs it would sell well, and 2 alternative angles that might convert better. Be honest, not encouraging."
+         </p>
+       </div>
+
+       <h4 className="font-bold text-stone-900 mb-2">What to do with the output:</h4>
+       <p className="font-serif text-stone-700 mb-8 leading-relaxed text-[17px]">
+         If the devil's advocate reasons feel familiar from things you've seen in your niche, that's a red flag. If the "signs it would sell" column matches what you're already seeing in your comments and DMs, that's your green light.
+       </p>
+
+       <h4 className="font-bold text-stone-900 mb-3">What makes a winning product idea:</h4>
+       <ul className="space-y-4 font-serif text-lg text-stone-800">
+         {[
+           "Solves one specific problem.",
+           "Delivers a clear, measurable outcome.",
+           "Can be built in under 2 hours.",
+           "Priced between $9 and $27.",
+           "You've personally experienced the problem."
+         ].map((item, i) => (
+           <li key={i} className="flex items-start gap-3">
+             <Check className="text-rose-600 shrink-0 mt-1" size={18} />
+             <span>{item}</span>
+           </li>
+         ))}
+       </ul>
+     </div>
+   </div>
+   
+   <div className="mt-8 pt-8 border-t border-stone-300 text-center text-stone-600 font-serif text-xl">
+     <strong className="text-stone-900">Your experience IS the product.</strong> You don't need to be an expert. You need to be 10 steps ahead of your buyer and willing to document the path.
+   </div>
+ </Page>
+
+ {/* PAGE 7: STEP 2 - WRITE WITH CLAUDE */}
+ <Page pageNum={7} title="Step 2: Write with Claude">
+   <h2 className="text-4xl md:text-5xl font-serif font-black text-stone-900 mb-6 leading-tight">
+     Step 2: Write the Whole Thing with Claude.
+   </h2>
+   <p className="text-xl font-serif text-stone-500 mb-12 italic">
+     Content first. Design second. Always in that order. No exceptions.
+   </p>
+
+   <div className="space-y-12">
+     
+     <div>
+       <h3 className="text-lg font-bold text-stone-900 mb-4 font-sans uppercase tracking-widest border-b border-stone-200 pb-2">The master prompt</h3>
+       <p className="text-stone-700 font-serif text-lg mb-4">Start every product with this:</p>
+       <div className="bg-stone-50 border border-stone-200 p-6 font-mono text-sm text-stone-700 leading-relaxed mb-6">
+         "Write a complete [NUMBER]-page digital product guide called [TITLE] for [AUDIENCE]. Include: cover page content, an intro story, a step-by-step workflow, tool breakdowns, common mistakes, an action checklist, and a closing page. Tone: direct, human, no fluff. Format each page clearly with a headline and body content."
+       </div>
+       
+       <p className="text-stone-700 font-serif text-lg mb-4">Then do this:</p>
+       <p className="text-stone-700 font-serif text-lg mb-4 leading-relaxed">
+         Refine section by section. After each page Claude writes, push back on anything that sounds generic. The two most useful follow-up prompts:
+       </p>
+       <div className="bg-white border-l-4 border-stone-800 p-6 font-serif italic text-lg text-stone-800 space-y-4 shadow-sm">
+         <p>"Make this more specific. Add a real example from someone who actually did this."</p>
+         <p>"This sounds like AI wrote it. Rewrite it to sound like a real person explaining this to a friend. Less corporate, more casual."</p>
+       </div>
+     </div>
+
+     <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+       <div>
+         <h3 className="text-lg font-bold text-stone-900 mb-4 font-sans uppercase tracking-widest border-b border-stone-200 pb-2">How to structure your brief</h3>
+         <p className="text-stone-700 font-serif text-lg mb-4 leading-relaxed">
+           The better your brief, the better Claude's output. Before running the master prompt, tell Claude:
+         </p>
+         <ul className="list-disc pl-5 font-serif text-lg text-stone-700 space-y-2 marker:text-stone-400">
+           <li>Who you are and what you sell</li>
+           <li>Who your buyer is, specifically</li>
+           <li>What problem the product solves</li>
+           <li>What outcome the buyer gets</li>
+           <li>Your tone in 3 words</li>
+           <li>One example of writing you like the style of</li>
+         </ul>
+       </div>
+
+       <div className="space-y-8">
+         <div>
+           <h3 className="text-lg font-bold text-stone-900 mb-4 font-sans uppercase tracking-widest border-b border-stone-200 pb-2">Section by section approach</h3>
+           <p className="text-stone-700 font-serif text-lg leading-relaxed">
+             Don't try to write the whole thing at once. Write one section, review it, push back, then move to the next. This takes slightly longer but the output quality is dramatically better. Claude loses focus on long outputs. Short sections stay sharp.
+           </p>
+         </div>
+         
+         <div>
+           <h3 className="text-lg font-bold text-stone-900 mb-4 font-sans uppercase tracking-widest border-b border-stone-200 pb-2">The push-back rule</h3>
+           <p className="text-stone-700 font-serif text-lg leading-relaxed">
+             Never accept the first output as final. Always run at least one follow-up. Say "make this punchier" or "cut this by 30%" or "the last paragraph is weak, rewrite just that part." One push-back improves output by 60% minimum.
+           </p>
+         </div>
+       </div>
+     </div>
+
+     <div className="bg-stone-900 text-stone-100 p-8 text-center font-serif text-xl leading-relaxed shadow-lg mt-8">
+       Your product should feel like a map, not a vague guide. Every page should answer: what do I do, how do I do it, and what does good look like?
+     </div>
+   </div>
+ </Page>
+
+ {/* PAGE 8: STEP 3 - DESIGN WITH GEMINI */}
+ <Page pageNum={8} title="Step 3: Design with Gemini Canvas">
+   <h2 className="text-4xl md:text-5xl font-serif font-black text-stone-900 mb-6 leading-tight">
+     Step 3: Design with Gemini Canvas.
+   </h2>
+   <p className="text-xl font-serif text-stone-500 mb-12 italic">
+     For complex, multi-page products with no page limit. This is the professional route.
+   </p>
+
+   <div className="space-y-10">
+     <div>
+       <h3 className="text-xl font-bold text-stone-900 mb-3 font-sans">Why Gemini Canvas:</h3>
+       <p className="text-stone-700 font-serif text-lg leading-relaxed">
+         Gemini Canvas handles heavy multi-page documents that would be a nightmare in Canva. You paste your content and tell Gemini what kind of document you want. It formats, structures, and designs. You refine. No design software needed.
+       </p>
+     </div>
+
+     <div>
+       <h3 className="text-xl font-bold text-stone-900 mb-4 font-sans">The exact process:</h3>
+       <ol className="space-y-4 font-serif text-lg text-stone-800 list-decimal pl-5 marker:font-bold marker:text-stone-400">
+         <li className="pl-2">Open Gemini and switch to Canvas mode.</li>
+         <li className="pl-2">Paste all your Claude content in one go.</li>
+         <li className="pl-2">Use this prompt: <em className="bg-stone-100 px-2 py-1 border border-stone-200 block mt-2 mb-2 text-[17px]">"Format this as a professional digital product guide. Use a clean layout with clear section headings, text hierarchy, highlighted callout boxes for key insights, and a consistent visual style throughout. Make it look premium and easy to scan."</em></li>
+         <li className="pl-2">Review the output page by page.</li>
+         <li className="pl-2">Ask Gemini to adjust anything that looks off: "Make the headings larger," "Add more white space between sections," "Put this quote in a highlighted box."</li>
+         <li className="pl-2">When you're happy, export as PDF.</li>
+       </ol>
+     </div>
+
+     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-stone-200">
+       <div>
+         <h3 className="text-lg font-bold text-stone-900 mb-4 font-sans uppercase tracking-widest border-b border-stone-200 pb-2">Tips for better Gemini output</h3>
+         <p className="text-stone-700 font-serif text-[17px] mb-4 leading-relaxed">
+           <strong className="text-stone-900">Be specific about what you want.</strong> "Make it look professional" is vague. "Use a two-column layout for the tools section with each tool in its own card" is specific. Specific instructions get specific results.
+         </p>
+         <p className="text-stone-700 font-serif text-[17px] mb-4 leading-relaxed">
+           <strong className="text-stone-900">Ask for one thing at a time.</strong> Don't ask Gemini to fix five things in one prompt. Fix one, review, then fix the next.
+         </p>
+         <p className="text-stone-700 font-serif text-[17px] leading-relaxed">
+           <strong className="text-stone-900">Use the preview constantly.</strong> Look at every page as a buyer would. If something feels cluttered or hard to read, fix it before you move on.
+         </p>
+       </div>
+
+       <div>
+         <h3 className="text-lg font-bold text-stone-900 mb-4 font-sans uppercase tracking-widest border-b border-stone-200 pb-2">What to look for in the final review</h3>
+         <p className="text-stone-700 font-serif text-[17px] leading-relaxed mb-6">
+           Every page should have a clear headline, readable body text, and at least one visual element like a box, list, or divider that breaks up the text. No page should be a wall of paragraphs. Scannability is everything.
+         </p>
+         
+         <div className="bg-stone-100 p-6 border-l-4 border-rose-600 shadow-sm mt-4">
+           <p className="text-lg font-serif font-bold text-stone-800 leading-relaxed italic">
+             The design doesn't need to be beautiful. It needs to be clear. A clean, readable layout beats a fancy one that's hard to follow every single time.
+           </p>
+         </div>
+       </div>
+     </div>
+   </div>
+ </Page>
+
+ {/* PAGE 9: STEP 4 - DESIGN WITH GAMMA */}
+ <Page pageNum={9} title="Step 4: Design with Gamma">
+   <h2 className="text-4xl md:text-5xl font-serif font-black text-stone-900 mb-6 leading-tight">
+     Step 4: The Fast Lane with Gamma.
+   </h2>
+   <p className="text-xl font-serif text-stone-500 mb-12 italic">
+     When you need a finished product in 15 minutes, this is your tool.
+   </p>
+
+   <div className="space-y-10">
+     <div>
+       <h3 className="text-xl font-bold text-stone-900 mb-3 font-sans">When to use Gamma instead of Gemini:</h3>
+       <p className="text-stone-700 font-serif text-lg leading-relaxed">
+         Use Gamma when you need something done fast. When you have 10 pages or fewer. When you want a polished result without spending 30 minutes tweaking a layout. Gamma is the fastest path from text to professional-looking PDF.
+       </p>
+     </div>
+
+     <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+       <div>
+         <h3 className="text-lg font-bold text-stone-900 mb-4 font-sans uppercase tracking-widest border-b border-stone-200 pb-2">The exact Gamma process:</h3>
+         <ol className="space-y-3 font-serif text-[17px] text-stone-800 list-decimal pl-5 marker:font-bold marker:text-stone-400">
+           <li className="pl-2">Go to gamma.app and sign up for free.</li>
+           <li className="pl-2">Click "Create new" and select "Paste in text".</li>
+           <li className="pl-2">Paste your entire Claude content.</li>
+           <li className="pl-2">Choose a theme that matches your brand colors.</li>
+           <li className="pl-2">Let Gamma auto-generate the full layout.</li>
+           <li className="pl-2">Go through each page and adjust: move content around, resize elements, swap layouts.</li>
+           <li className="pl-2">Export as PDF.</li>
+         </ol>
+
+         <div className="mt-8 bg-white border border-stone-200 p-5 shadow-sm">
+           <h4 className="font-bold text-stone-900 mb-2 font-sans">Gamma free plan limits:</h4>
+           <p className="text-stone-700 font-serif text-[15px] leading-relaxed">
+             The free plan gives you 10 pages and watermarked exports on some plans. For a $17 product, the free version is enough to get started. Once you start making sales, upgrading to remove limits is worth it.
+           </p>
+         </div>
+       </div>
+
+       <div>
+         <h3 className="text-lg font-bold text-stone-900 mb-4 font-sans uppercase tracking-widest border-b border-stone-200 pb-2">Getting the most from Gamma</h3>
+         <p className="text-stone-700 font-serif text-[17px] mb-4 leading-relaxed">
+           <strong className="text-stone-900">Tell Gamma the theme before it generates.</strong> Pick dark if your brand is dark. Pick minimal if you want clean and simple. The theme sets the foundation. Everything else is adjustment.
+         </p>
+         <p className="text-stone-700 font-serif text-[17px] mb-4 leading-relaxed">
+           <strong className="text-stone-900">Don't accept the first layout for every page.</strong> Gamma gives you layout options for each section. Click through the alternatives. Sometimes option 3 is dramatically better than option 1.
+         </p>
+         <p className="text-stone-700 font-serif text-[17px] leading-relaxed">
+           <strong className="text-stone-900">Your cover page matters most.</strong> Spend the most time on the cover. First impressions determine whether someone keeps reading.
+         </p>
+         
+         <h3 className="text-lg font-bold text-stone-900 mt-8 mb-4 font-sans uppercase tracking-widest border-b border-stone-200 pb-2">Gamma vs Gemini: when to use which:</h3>
+         <p className="text-stone-700 font-serif text-[17px] leading-relaxed">
+           Use Gamma when you have 10 pages or fewer and want the fastest result. Use Gemini Canvas when you have more than 10 pages, need custom layouts, or want more control over every design decision.
+         </p>
+       </div>
+     </div>
+
+     <div className="bg-stone-900 text-stone-100 p-8 text-center font-serif text-xl leading-relaxed shadow-lg mt-8">
+       Free tools used consistently beat paid tools used occasionally. Gamma free plus Claude free plus Gemini free equals a complete product studio at zero cost.
+     </div>
+   </div>
+ </Page>
+
+ {/* PAGE 10: STEP 5 - LIST IT */}
+ <Page pageNum={10} title="Step 5: List Your Product">
+   <h2 className="text-4xl md:text-5xl font-serif font-black text-stone-900 mb-6 leading-tight">
+     Step 5: Get It Live and Selling.
+   </h2>
+   <p className="text-xl font-serif text-stone-500 mb-12 italic">
+     The best product nobody sees makes $0. Here is how to list it properly.
+   </p>
+
+   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 font-sans text-sm">
+     <div className="bg-white border border-stone-200 p-6 flex flex-col items-start shadow-sm">
+       <span className="bg-stone-900 text-white font-bold px-3 py-1 uppercase tracking-widest mb-4">Gumroad</span>
+       <p className="text-stone-600 font-serif text-base leading-relaxed">Best for beginners. Free to start. Takes 10% per sale. Instant setup. Clean interface. Handles payments, delivery, and customer communication automatically. Most creator products on social media link to Gumroad.</p>
+     </div>
+     <div className="bg-white border border-stone-200 p-6 flex flex-col items-start shadow-sm">
+       <span className="border border-stone-900 text-stone-900 font-bold px-3 py-1 uppercase tracking-widest mb-4">Beacons</span>
+       <p className="text-stone-600 font-serif text-base leading-relaxed">Better for Threads and social creators. Link-in-bio friendly. Clean storefront. Integrates with social platforms natively. Great for building a branded presence around multiple products.</p>
+     </div>
+   </div>
+   
+   <p className="text-stone-700 font-serif text-lg text-center mb-10 italic">
+     Both are free. Pick one and go. Don't spend more than 10 minutes on this decision.
+   </p>
+
+   <h3 className="text-xl font-bold text-stone-900 mb-8 uppercase tracking-widest border-b border-stone-300 pb-2 font-sans">
+     Your listing needs 4 things:
+   </h3>
+
+   <div className="space-y-10 font-serif">
+     <div className="flex gap-6">
+       <div className="text-4xl font-serif text-stone-300 font-black pt-1">1</div>
+       <div>
+         <h4 className="text-xl font-bold text-stone-900 mb-3 font-sans">A title that states the outcome</h4>
+         <div className="mb-4 space-y-2">
+           <p className="text-stone-500"><span className="font-sans text-[10px] font-bold uppercase tracking-widest border border-stone-300 px-2 py-1 mr-2 text-stone-400">Bad</span> AI Product Guide</p>
+           <p className="text-stone-500"><span className="font-sans text-[10px] font-bold uppercase tracking-widest border border-stone-300 px-2 py-1 mr-2 text-stone-400">Bad</span> Learn to Use AI Tools</p>
+           <p className="text-stone-900"><span className="font-sans text-[10px] font-bold uppercase tracking-widest bg-stone-900 text-white px-2 py-1 mr-2">Good</span> Build a Digital Product in 2 Hours Using Free AI Tools</p>
+           <p className="text-stone-900"><span className="font-sans text-[10px] font-bold uppercase tracking-widest bg-stone-900 text-white px-2 py-1 mr-2">Good</span> How I Launch Digital Products from My Phone Using Claude and Gemini</p>
+         </div>
+         <p className="text-stone-600 text-[17px] leading-relaxed">The title should tell the buyer exactly what they get and why it matters to them. No clever wordplay. No vague promises. Just the outcome.</p>
+       </div>
+     </div>
+
+     <div className="flex gap-6">
+       <div className="text-4xl font-serif text-stone-300 font-black pt-1">2</div>
+       <div className="w-full">
+         <h4 className="text-xl font-bold text-stone-900 mb-3 font-sans">A description that leads with pain</h4>
+         <div className="bg-stone-50 border border-stone-200 p-5 font-mono text-sm text-stone-700 leading-relaxed">
+           "Write a Gumroad product description for [PRODUCT] at [PRICE] for [AUDIENCE]. Open with their pain in 2 sentences and make it feel real. Transition to the solution in 1 sentence. List 5 to 7 outcome-focused bullets. Close with who it's for and who it's NOT for in 2 sentences each. Tone: confident, specific, zero hype. No game-changing or transform your life."
+         </div>
+       </div>
+     </div>
+
+     <div className="flex gap-6">
+       <div className="text-4xl font-serif text-stone-300 font-black pt-1">3</div>
+       <div>
+         <h4 className="text-xl font-bold text-stone-900 mb-2 font-sans">A cover image with your face</h4>
+         <p className="text-stone-600 text-lg leading-relaxed">Use the Canva free tier. Your face, the product title, one bold background color. Done in 5 minutes. Your face equals instant trust and authority. A faceless cover looks like a template. A cover with your face looks like a real product from a real person.</p>
+       </div>
+     </div>
+
+     <div className="flex gap-6">
+       <div className="text-4xl font-serif text-stone-300 font-black pt-1">4</div>
+       <div>
+         <h4 className="text-xl font-bold text-stone-900 mb-2 font-sans">The right price</h4>
+         <p className="text-stone-600 text-lg leading-relaxed">
+           First product: <strong className="font-sans">$9 to $17</strong>. After 5 positive reviews: bump to <strong className="font-sans">$27</strong>. The reviews are social proof that makes the higher price credible. Don't start at $27 with zero reviews. Don't start at $5 either. $5 looks like low quality. $9 to $17 is the credible beginner range.
+         </p>
+       </div>
+     </div>
+   </div>
+ </Page>
+
+ {/* PAGE 11: WRITING COPY */}
+ <Page pageNum={11} title="Writing Copy">
+   <h2 className="text-4xl md:text-5xl font-serif font-black text-stone-900 mb-6 leading-tight">
+     Writing Copy That Actually Makes People Buy.
+   </h2>
+   <p className="text-xl font-serif text-stone-500 mb-12 italic">
+     Your product page is doing the selling while you sleep. Here is how to make it work.
+   </p>
+
+   <div className="space-y-10">
+     <div>
+       <h3 className="text-xl font-bold text-stone-900 mb-3 font-sans">The anatomy of a converting product page:</h3>
+       <p className="text-stone-700 font-serif text-lg leading-relaxed">
+         Most product pages fail because they describe the product instead of selling the outcome. Nobody buys a "10-page PDF guide." They buy the result that guide promises to deliver.
+       </p>
+     </div>
+
+     <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+       <div>
+         <h4 className="text-lg font-bold text-stone-900 mb-3 font-sans uppercase tracking-widest border-b border-stone-200 pb-2">The headline</h4>
+         <p className="text-stone-700 font-serif text-[17px] mb-4 leading-relaxed">
+           Your headline has one job: make the right person stop scrolling and read the next line. It should state a specific outcome or call out a specific pain. Test these formulas:
+         </p>
+         <ul className="space-y-3 font-serif text-[16px] text-stone-800 bg-stone-50 p-5 border border-stone-200 italic">
+           <li>"How to [OUTCOME] in [TIME] without [COMMON OBSTACLE]"</li>
+           <li>"Build [SPECIFIC THING] using [METHOD] even if [COMMON OBJECTION]"</li>
+           <li>"The exact [TOOL/SYSTEM] I used to [SPECIFIC RESULT]"</li>
+         </ul>
+       </div>
+
+       <div>
+         <h4 className="text-lg font-bold text-stone-900 mb-3 font-sans uppercase tracking-widest border-b border-stone-200 pb-2">The opening two sentences</h4>
+         <p className="text-stone-700 font-serif text-[17px] mb-4 leading-relaxed">
+           These should make the buyer feel seen. Describe their current situation with enough specificity that they think "how does this person know this?"
+         </p>
+         <div className="space-y-3 font-serif text-[16px]">
+           <p className="text-stone-500"><span className="font-sans text-[10px] font-bold uppercase tracking-widest border border-stone-300 px-2 py-1 mr-2 text-stone-400">Weak</span> "Are you struggling to make money online?"</p>
+           <p className="text-stone-900 bg-stone-100 p-3"><span className="font-sans text-[10px] font-bold uppercase tracking-widest bg-stone-900 text-white px-2 py-1 mr-2">Strong</span> "You've got the idea. You've watched the tutorials. You still haven't shipped anything."</p>
+         </div>
+       </div>
+     </div>
+
+     <div className="pt-6 border-t border-stone-200 space-y-10">
+       <div>
+         <h4 className="text-lg font-bold text-stone-900 mb-3 font-sans uppercase tracking-widest">The bullet points</h4>
+         <p className="text-stone-700 font-serif text-[17px] leading-relaxed">
+           Each bullet should describe an outcome, not a feature. Not "includes a 5-step workflow" but "you'll know exactly what to do in each of the 5 steps so you never get stuck wondering what comes next."
+         </p>
+       </div>
+
+       <div>
+         <h4 className="text-lg font-bold text-stone-900 mb-3 font-sans uppercase tracking-widest">The "not for" section</h4>
+         <p className="text-stone-700 font-serif text-[17px] leading-relaxed">
+           Always include who this is NOT for. "This is not for you if you want overnight results without doing any work." This filters out bad buyers and makes good buyers trust you more. Specificity signals confidence.
+         </p>
+       </div>
+
+       <div>
+         <h4 className="text-lg font-bold text-stone-900 mb-3 font-sans uppercase tracking-widest">The closing line</h4>
+         <p className="text-stone-700 font-serif text-[17px] leading-relaxed">
+           End with urgency or a clear next step. Not "buy now" but something like: "If you've been sitting on a product idea for longer than a week, this is the guide that gets you to ship it."
+         </p>
+       </div>
+     </div>
+   </div>
+ </Page>
+
+ {/* PAGE 12: PRICING STRATEGY */}
+ <Page pageNum={12} title="Pricing Strategy">
+   <h2 className="text-4xl md:text-5xl font-serif font-black text-stone-900 mb-6 leading-tight">
+     How to Price Your First Product.
+   </h2>
+   <p className="text-xl font-serif text-stone-500 mb-12 italic">
+     Price is a signal. Here is what your price is telling buyers right now.
+   </p>
+
+   <div className="space-y-10">
+     <div>
+       <h3 className="text-xl font-bold text-stone-900 mb-4 font-sans uppercase tracking-widest border-b border-stone-200 pb-2">The psychology of pricing</h3>
+       <ul className="space-y-4 font-serif text-lg text-stone-800">
+         <li className="flex items-start gap-4">
+           <span className="font-sans font-bold text-rose-600 bg-rose-50 px-2 py-1 text-sm shrink-0 mt-1">$5</span>
+           <span>Tells buyers: this might be low quality or the creator doesn't believe in it.</span>
+         </li>
+         <li className="flex items-start gap-4">
+           <span className="font-sans font-bold text-stone-900 border border-stone-300 px-2 py-1 text-sm shrink-0 mt-1">$9</span>
+           <span>Tells buyers: this is a real product at an accessible entry point.</span>
+         </li>
+         <li className="flex items-start gap-4">
+           <span className="font-sans font-bold text-stone-900 border border-stone-300 px-2 py-1 text-sm shrink-0 mt-1">$17</span>
+           <span>Tells buyers: this has real value and the creator knows it.</span>
+         </li>
+         <li className="flex items-start gap-4">
+           <span className="font-sans font-bold text-stone-900 border border-stone-300 px-2 py-1 text-sm shrink-0 mt-1">$27</span>
+           <span>Tells buyers: this is proven and I'm willing to pay a premium.</span>
+         </li>
+         <li className="flex items-start gap-4">
+           <span className="font-sans font-bold text-stone-900 border border-stone-300 px-2 py-1 text-sm shrink-0 mt-1">$47+</span>
+           <span>Tells buyers: I need strong social proof before I commit.</span>
+         </li>
+       </ul>
+     </div>
+
+     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+       <div className="bg-white p-6 border border-stone-200 shadow-sm">
+         <h4 className="text-lg font-bold text-stone-900 mb-3 font-sans uppercase tracking-widest">Where to start</h4>
+         <p className="text-stone-700 font-serif text-[16px] leading-relaxed">
+           Your first product should be priced at $9 to $17. Here's why: you have no reviews yet. Reviews are the social proof that justifies higher prices. Without reviews, a $27 price creates hesitation. A $9 to $17 price removes the hesitation and gets you the sales that generate the reviews that let you raise the price.
+         </p>
+       </div>
+       
+       <div className="bg-white p-6 border border-stone-200 shadow-sm">
+         <h4 className="text-lg font-bold text-stone-900 mb-3 font-sans uppercase tracking-widest">The price ladder</h4>
+         <p className="text-stone-700 font-serif text-[16px] leading-relaxed">
+           Launch at $9 to $17. Get your first 5 to 10 sales. Ask every buyer for a review. Once you have 5 positive reviews, raise the price to $27. Once you have 15 positive reviews, raise it to $37. Let the market validate your price increases.
+         </p>
+       </div>
+     </div>
+
+     <div className="pt-6 border-t border-stone-200">
+       <h3 className="text-xl font-bold text-stone-900 mb-4 font-sans uppercase tracking-widest">Price anchoring</h3>
+       <p className="text-stone-700 font-serif text-lg leading-relaxed mb-4">
+         On your product page, show the value of what's inside relative to the price. If your guide saves someone 10 hours of figuring this out alone and they value their time at $20 per hour, that's $200 of value for $17. Make that math visible.
+       </p>
+       <div className="bg-stone-50 border-l-4 border-stone-800 p-5 font-serif italic text-[17px] text-stone-800 mb-8">
+         "Hiring someone to do this would cost $200 to $500. A course teaching it would cost $97 to $297. This guide gives you the exact workflow for $17."
+       </div>
+     </div>
+
+     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-stone-200">
+       <div>
+         <h4 className="text-lg font-bold text-stone-900 mb-3 font-sans uppercase tracking-widest">Launch discounts</h4>
+         <p className="text-stone-700 font-serif text-[16px] leading-relaxed">
+           Launch at a slight discount for the first 48 hours to create urgency. "Launch price: $9. Goes up to $17 on Friday." This creates a real deadline that drives early sales without cheapening the product permanently.
+         </p>
+       </div>
+       <div>
+         <h4 className="text-lg font-bold text-rose-600 mb-3 font-sans uppercase tracking-widest flex items-center gap-2">
+           <AlertCircle size={18} /> What not to do
+         </h4>
+         <p className="text-stone-700 font-serif text-[16px] leading-relaxed">
+           Don't price based on how long it took you to make it. A 2-hour product can be worth $27 if it saves the buyer 20 hours. Don't price based on page count. 10 dense, actionable pages beats 40 padded ones at any price. Don't drop your price when sales are slow. Instead, improve your marketing.
+         </p>
+       </div>
+     </div>
+
+   </div>
+ </Page>
+
+ {/* PAGE 13: MISTAKES */}
+ <Page pageNum={13} title="Mistakes I Made">
+   <h2 className="text-4xl md:text-5xl font-serif font-black text-stone-900 mb-6 leading-tight">
+     5 Mistakes I Made So You Don't Have To.
+   </h2>
+   <p className="text-xl font-serif text-stone-500 mb-16 italic">
+     This page alone is worth the price of this guide.
+   </p>
+
+   <div className="space-y-12 font-serif">
+     {[
+       { num: "01", title: "I built before validating", desc: "Spent a full week building a product nobody wanted. I was excited about the idea, assumed others would be too, and shipped before checking whether anyone was actually asking for it. Zero sales. One week wasted. Now I validate in 10 minutes with one Claude prompt before writing a single word. The validation prompt is on page 6. Use it every time." },
+       { num: "02", title: "I made it too long", desc: "My first product was 30 pages. I thought more pages meant more value. Nobody finished it. Nobody reviewed it. Nobody could tell their friends what it was about because even they weren't sure. 10 tight, focused pages that deliver one specific outcome outperforms 30 padded pages every time. Cut ruthlessly. If a page doesn't directly serve the core outcome, cut it." },
+       { num: "03", title: "I ignored the cover", desc: "I spent days on the content and 3 minutes on the cover. A bad cover killed sales before anyone read a word. Your cover is your product's first impression and first impressions happen in less than a second. Your face plus a clean title plus one bold background color equals professional enough. Spend at least 20 minutes on your cover. It's the highest-leverage 20 minutes in the whole process." },
+       { num: "04", title: "I priced too low out of fear", desc: "$5 doesn't make you look affordable. It makes you look like you don't believe in what you built. Low prices attract the worst buyers: people who buy everything cheap, expect the most, and leave the worst reviews. Start at $9 minimum. $17 is the sweet spot for a first product. People genuinely associate price with quality. Don't undersell yourself." },
+       { num: "05", title: "I waited too long to launch", desc: "I kept finding things to fix. The intro wasn't quite right. Page 4 needed one more example. The cover could use a different font. I polished for two extra weeks and launched to the same result I would have gotten two weeks earlier. The market doesn't reward polish. It rewards presence. The version I finally launched was not perfect. It still sold. Done beats perfect every single time without exception." }
+     ].map((mistake, i) => (
+       <div key={i} className="flex gap-6 md:gap-10 items-start">
+         <div className="text-3xl font-sans font-light text-rose-600 shrink-0 pt-1">{mistake.num}.</div>
+         <div>
+           <h3 className="text-2xl font-bold mb-3 text-stone-900">{mistake.title}</h3>
+           <p className="text-stone-600 text-[17px] leading-relaxed">{mistake.desc}</p>
+         </div>
+       </div>
+     ))}
+   </div>
+
+   <div className="mt-16 pt-10 border-t border-stone-300">
+     <p className="text-2xl font-bold font-serif italic text-stone-900 text-center leading-relaxed">
+       "The creator who ships an imperfect product today will always beat the creator perfecting one forever."
+     </p>
+   </div>
+ </Page>
+
+ {/* PAGE 14: LAUNCH CHECKLIST */}
+ <Page pageNum={14} title="Launch Checklist">
+   <h2 className="text-4xl md:text-5xl font-serif font-black text-stone-900 mb-6 leading-tight">
+     Your 2-Hour Launch Checklist.
+   </h2>
+   <p className="text-xl font-serif text-stone-500 mb-12 italic">
+     Follow this exactly. Don't skip steps. Don't overthink it.
+   </p>
+
+   <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12 font-sans">
+     
+     <div>
+       <h3 className="text-sm font-bold text-stone-900 mb-6 uppercase tracking-widest border-b border-stone-300 pb-2">Before You Build</h3>
+       <ul className="space-y-4">
+         {["Identified one specific problem your product solves", "Confirmed people are asking about this in comments or DMs", "Validated idea using the Claude prompt from page 6", "Decided on format: PDF guide, prompt pack, or template", "Chosen your price: $9, $17, or $27"].map((item, i) => (
+           <li key={i} className="flex items-start gap-4 text-stone-700 font-serif text-[17px]">
+             <Square className="text-stone-300 shrink-0 mt-1" size={18} /> <span>{item}</span>
+           </li>
+         ))}
+       </ul>
+     </div>
+
+     <div>
+       <h3 className="text-sm font-bold text-stone-900 mb-6 uppercase tracking-widest border-b border-stone-300 pb-2">Build Phase</h3>
+       <ul className="space-y-4">
+         {["Written full content using Claude", "Pushed back on generic output at least once", "Run the \"make it sound less AI\" follow-up prompt", "Designed layout in Gemini Canvas or Gamma", "Exported as PDF", "Read through once as a buyer, not the creator", "Every page has a clear headline and at least one visual element"].map((item, i) => (
+           <li key={i} className="flex items-start gap-4 text-stone-700 font-serif text-[17px]">
+             <Square className="text-stone-300 shrink-0 mt-1" size={18} /> <span>{item}</span>
+           </li>
+         ))}
+       </ul>
+     </div>
+
+     <div>
+       <h3 className="text-sm font-bold text-stone-900 mb-6 uppercase tracking-widest border-b border-stone-300 pb-2">Launch Phase</h3>
+       <ul className="space-y-4">
+         {["Created account on Gumroad or Beacons", "Written product description using the Claude prompt from page 10", "Made cover image with your face and title", "Set correct price", "Added at least 3 outcome-focused bullet points to the listing", "Published listing. Not draft. Published."].map((item, i) => (
+           <li key={i} className="flex items-start gap-4 text-stone-700 font-serif text-[17px]">
+             <Square className="text-stone-300 shrink-0 mt-1" size={18} /> <span>{item}</span>
+           </li>
+         ))}
+       </ul>
+     </div>
+
+     <div>
+       <h3 className="text-sm font-bold text-stone-900 mb-6 uppercase tracking-widest border-b border-stone-300 pb-2">After Launch</h3>
+       <ul className="space-y-4">
+         {["Posted about it on Threads in build-in-public style", "DMed 3 to 5 warm followers personally", "Asked first buyer for honest feedback within 48 hours", "Did NOT refresh sales page every 10 minutes", "Scheduled follow-up post for 3 days after launch"].map((item, i) => (
+           <li key={i} className="flex items-start gap-4 text-stone-700 font-serif text-[17px]">
+             <Square className="text-stone-300 shrink-0 mt-1" size={18} /> <span>{item}</span>
+           </li>
+         ))}
+       </ul>
+     </div>
+
+   </div>
+
+   <div className="mt-16 bg-stone-100 p-8 text-center font-serif text-xl border border-stone-200 text-stone-800">
+     You have everything you need. The only thing left is <em className="text-rose-600 font-bold not-italic">execution</em>.
+   </div>
+ </Page>
+
+ {/* PAGE 15: AFTER LAUNCH */}
+ <Page pageNum={15} title="After Launch">
+   <h2 className="text-4xl md:text-5xl font-serif font-black text-stone-900 mb-6 leading-tight">
+     What to Do After You Launch.
+   </h2>
+   <p className="text-xl font-serif text-stone-500 mb-12 italic">
+     Most guides stop at launch. This is where the real work starts.
+   </p>
+
+   <div className="space-y-12">
+     
+     <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+       <div>
+         <h3 className="text-xl font-bold text-stone-900 mb-4 font-sans uppercase tracking-widest border-b border-stone-200 pb-2">The first 48 hours</h3>
+         <p className="text-stone-700 font-serif text-[17px] mb-4 leading-relaxed">
+           Post about the launch on Threads in build-in-public style. Not "buy my product" but "just shipped something I've been working on for the past week. Here's what I learned building it." Show the process. Show the mistakes. Show the real numbers. That kind of post builds more trust than any sales post.
+         </p>
+         <p className="text-stone-700 font-serif text-[17px] leading-relaxed">
+           DM 3 to 5 people who have engaged with your content recently. Not a pitch. A personal note: "Hey, I just shipped a guide on [TOPIC] that I think might be useful for what you were asking about the other day. Happy to send you a copy if you want to check it out." Warm outreach converts at 10 to 20 times the rate of cold posts.
+         </p>
+       </div>
+
+       <div>
+         <h3 className="text-xl font-bold text-stone-900 mb-4 font-sans uppercase tracking-widest border-b border-stone-200 pb-2">Getting your first reviews</h3>
+         <p className="text-stone-700 font-serif text-[17px] mb-4 leading-relaxed">
+           Reviews are your most valuable asset after launch. They're the social proof that justifies higher prices and makes future buyers feel safe. Message every buyer 3 to 5 days after purchase with this:
+         </p>
+         <div className="bg-stone-50 border border-stone-200 p-5 font-mono text-sm text-stone-700 leading-relaxed mb-4">
+           "Hey, thanks for grabbing the guide. I'd love to know: what was the most useful part? And is there anything you wish had gone deeper? Your feedback genuinely helps me make it better."
+         </div>
+         <p className="text-stone-700 font-serif text-[17px] leading-relaxed">
+           Ask for feedback first. Then, if they respond positively, ask if they'd be comfortable leaving a short review. This two-step approach gets more reviews than asking directly and the reviews you get are more detailed and genuine.
+         </p>
+       </div>
+     </div>
+
+     <div className="pt-6 border-t border-stone-200">
+       <h3 className="text-xl font-bold text-stone-900 mb-6 font-sans uppercase tracking-widest">Your first 5 sales breakdown</h3>
+       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-sans">
+         <div className="bg-white p-6 border border-stone-200 shadow-sm">
+           <h4 className="font-bold text-stone-900 mb-2">Sale 1</h4>
+           <p className="text-stone-600 font-serif text-[16px]">The most exciting. Usually a warm follower or someone you DMed. Screenshot it. Post about it.</p>
+         </div>
+         <div className="bg-white p-6 border border-stone-200 shadow-sm">
+           <h4 className="font-bold text-stone-900 mb-2">Sales 2 and 3</h4>
+           <p className="text-stone-600 font-serif text-[16px]">Proof it wasn't a fluke. This is when you start to believe it's real.</p>
+         </div>
+         <div className="bg-white p-6 border border-stone-200 shadow-sm">
+           <h4 className="font-bold text-stone-900 mb-2">Sales 4 and 5</h4>
+           <p className="text-stone-600 font-serif text-[16px]">You now have enough data to start optimizing. Look at where the buyers came from. Double down on that source.</p>
+         </div>
+       </div>
+     </div>
+
+     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-stone-200">
+       <div>
+         <h4 className="text-lg font-bold text-stone-900 mb-3 font-sans uppercase tracking-widest">After 5 sales</h4>
+         <p className="text-stone-700 font-serif text-[16px] leading-relaxed">Raise your price by $5 to $10. Add a testimonial to your product page. Post a "first 5 sales" build-in-public update. Start planning your second product.</p>
+       </div>
+       <div>
+         <h4 className="text-lg font-bold text-stone-900 mb-3 font-sans uppercase tracking-widest">Building a second product</h4>
+         <p className="text-stone-700 font-serif text-[16px] leading-relaxed">Your second product should either go deeper on the same topic for more advanced buyers or solve the next problem your first product's buyers now have. Both options work. Both build on the trust you've already established.</p>
+       </div>
+       <div>
+         <h4 className="text-lg font-bold text-stone-900 mb-3 font-sans uppercase tracking-widest">The long game</h4>
+         <p className="text-stone-700 font-serif text-[16px] leading-relaxed">One product at $17 with 10 sales per month is $170. Two products at $17 and $27 with 10 sales each is $440. Three products with a natural upgrade path is a real business. The first product is the hardest. Every one after gets easier because you've done it before and you have buyers who already trust you.</p>
+       </div>
+     </div>
+
+   </div>
+ </Page>
+
+ {/* PAGE 16: CLOSING */}
+ <Page pageNum={16} title="Closing">
+   <div className="flex flex-col items-center justify-center text-center h-full my-auto py-12">
+     <h2 className="text-5xl md:text-6xl font-serif font-black text-stone-900 mb-8 leading-tight">
+       You Don't Need More Tools.<br/>
+       <span className="text-rose-600">You Need to Ship.</span>
+     </h2>
+     
+     <p className="text-xl font-serif text-stone-600 mb-6 leading-relaxed max-w-2xl mx-auto">
+       Every tool in this guide is free. The workflow takes 2 hours. The only thing standing between you and your first digital product sale is the decision to start.
+     </p>
+     
+     <p className="text-lg font-serif text-stone-600 mb-6 leading-relaxed max-w-2xl mx-auto">
+       You now know how to validate an idea before wasting time on it, write a complete product using Claude, design it professionally using Gemini Canvas or Gamma, list it on a platform with copy that converts, price it correctly, and handle everything that comes after launch.
+     </p>
+
+     <p className="text-lg font-serif text-stone-900 font-bold mb-6 leading-relaxed max-w-2xl mx-auto">
+       That's the whole system. From idea to income. Free tools. Two hours.
+     </p>
+
+     <p className="text-lg font-serif text-stone-600 mb-12 leading-relaxed max-w-2xl mx-auto">
+       Most people who read this will do nothing with it. They'll save it, think about it, and wait for a better moment that never arrives. Don't be most people.
+     </p>
+
+     <div className="bg-white border border-stone-200 p-10 mb-16 text-left max-w-xl mx-auto shadow-sm w-full">
+       <h3 className="text-stone-900 font-bold font-sans uppercase tracking-widest text-sm mb-6 text-center border-b border-stone-100 pb-4">
+         Three things to do right now
+       </h3>
+       <div className="space-y-4 font-serif text-lg text-stone-700">
+         <div className="flex items-center gap-4">
+           <span className="font-sans font-bold text-rose-600 text-sm">1.</span>
+           Pick your product idea. You have 10 minutes. Write it down.
+         </div>
+         <div className="flex items-center gap-4">
+           <span className="font-sans font-bold text-rose-600 text-sm">2.</span>
+           Open Claude. Run the validation prompt from page 6.
+         </div>
+         <div className="flex items-center gap-4">
+           <span className="font-sans font-bold text-rose-600 text-sm">3.</span>
+           Ship it this week. Not next month. Not when you feel ready. This week.
+         </div>
+       </div>
+     </div>
+
+     <div className="text-stone-500 font-sans text-sm mb-12">
+       <p className="mb-2 uppercase tracking-widest font-bold text-stone-900">Want to follow the journey?</p>
+       <p className="font-serif italic text-base">Max is building in public on Threads, sharing real workflows, real results, and real numbers.</p>
+       <div className="inline-block mt-4 text-stone-800 font-bold tracking-widest text-lg border-b border-stone-300 pb-1">
+         @nextzeny.studio
+       </div>
+     </div>
+
+     <p className="text-[11px] font-sans tracking-widest uppercase text-stone-400 mt-12 pt-8 border-t border-stone-200 w-full">
+       This guide was built using the exact workflow inside it. Claude wrote it. Gemini designed it. You're reading the proof.
+     </p>
+   </div>
+ </Page>
+
+</div>
+
+);
+}
